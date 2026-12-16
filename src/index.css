@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-metrix-bg: #F2F4F0;
+  --color-metrix-surface: #FFFFFF;
+  --color-metrix-muted: #EFF2EB;
+  --color-metrix-border: #E1E5DD;
+  --color-metrix-ink: #0C130C;
+  --color-metrix-body: #5A6257;
+  --color-metrix-eyebrow: #4C5549;
+  --color-metrix-lime: #7AC11E;
+  --color-metrix-lime-hover: #6BAE16;
+  --color-metrix-lime-soft: #E6F0D9;
+  --color-metrix-lime-pill: #E2EACF;
+  --color-metrix-lime-bright: #C8F56A;
+  --color-metrix-lime-map: #91D046;
+  --color-metrix-forest: #07100A;
+  --color-metrix-score: #386B1A;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: var(--color-metrix-bg);
+    color: var(--color-metrix-ink);
+  }
+
+  button,
+  a,
+  select {
+    cursor: pointer;
+  }
+}
+
+.eyebrow-label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-metrix-eyebrow);
+}
