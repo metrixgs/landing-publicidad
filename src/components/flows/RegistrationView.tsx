@@ -6,17 +6,30 @@ import {
   ROLE_OPTIONS,
   TERRITORIES_BY_CARGO,
 } from '../../data/mockData';
-import type { RegistrationFormData } from '../../types/metrix';
+import type {
+  MediaFormatInterest,
+  RegistrationFormData,
+} from '../../types/metrix';
 import { Button } from '../ui/Button';
 
 interface RegistrationViewProps {
   formData: RegistrationFormData;
+  loading?: boolean;
+  error?: string | null;
   onChange: (next: RegistrationFormData) => void;
   onSubmit: () => void;
 }
 
+const FORMAT_OPTIONS: { id: MediaFormatInterest; label: string }[] = [
+  { id: 'ambos', label: 'Lonas y bardas' },
+  { id: 'lonas', label: 'Solo lonas' },
+  { id: 'bardas', label: 'Solo bardas' },
+];
+
 export const RegistrationView: React.FC<RegistrationViewProps> = ({
   formData,
+  loading = false,
+  error = null,
   onChange,
   onSubmit,
 }) => {
@@ -54,13 +67,15 @@ export const RegistrationView: React.FC<RegistrationViewProps> = ({
   };
 
   const handleFillDemo = () => {
-    onChange({ ...DEMO_REGISTRATION });
+    onChange({
+      ...DEMO_REGISTRATION,
+      formatoInteres: formData.formatoInteres || 'ambos',
+    });
   };
 
   const handleFormSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!isComplete) {
-      onChange({ ...DEMO_REGISTRATION });
+    if (!isComplete || loading) {
       return;
     }
     onSubmit();
@@ -76,7 +91,8 @@ export const RegistrationView: React.FC<RegistrationViewProps> = ({
         Encuentra tu sección n.º 1
       </h1>
       <p className="mt-2 text-[14.5px] text-[#5A6257]">
-        Completa tus datos para personalizar el reporte de demostración.
+        Completa tus datos para personalizar tu diagnóstico de lonas y bardas en
+        Querétaro.
       </p>
 
       <form
@@ -93,6 +109,32 @@ export const RegistrationView: React.FC<RegistrationViewProps> = ({
               className="h-full rounded-full bg-[#7AC11E] transition-all duration-300"
               style={{ width: `${progressPct}%` }}
             />
+          </div>
+        </div>
+
+        {/* Format interest pill selector */}
+        <div className="mt-5">
+          <span className="block text-[12px] font-bold text-[#0C130C]">
+            Formato de interés
+          </span>
+          <div className="mt-2 grid grid-cols-3 gap-2">
+            {FORMAT_OPTIONS.map((opt) => {
+              const active = formData.formatoInteres === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => updateField('formatoInteres', opt.id)}
+                  className={`rounded-[10px] border px-3 py-2 text-[12px] font-bold transition-colors ${
+                    active
+                      ? 'border-[#0C130C] bg-[#0C130C] text-white'
+                      : 'border-[#E1E5DD] bg-[#F2F4EF] text-[#485343] hover:border-[#7AC11E]'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              );
+            })}
           </div>
         </div>
 
@@ -258,15 +300,24 @@ export const RegistrationView: React.FC<RegistrationViewProps> = ({
           </span>
         </label>
 
-        <p className="mt-2 text-[11.5px] text-[#6B7368]">
-          Demostración: no ingreses datos personales reales.
-        </p>
+        {error && (
+          <div className="mt-4 rounded-[12px] border border-red-200 bg-red-50 px-3.5 py-2.5 text-[12.5px] font-medium text-red-700">
+            {error}
+          </div>
+        )}
 
         {/* Actions */}
         <div className="mt-5 flex flex-col gap-2.5">
           {isComplete ? (
-            <Button type="submit" variant="primary" size="lg" fullWidth>
-              Analizar mi territorio <span aria-hidden="true">↗</span>
+            <Button
+              type="submit"
+              variant="primary"
+              size="lg"
+              fullWidth
+              disabled={loading}
+            >
+              {loading ? 'Guardando registro...' : 'Analizar mi territorio'}{' '}
+              <span aria-hidden="true">↗</span>
             </Button>
           ) : (
             <>
@@ -276,7 +327,7 @@ export const RegistrationView: React.FC<RegistrationViewProps> = ({
                 size="lg"
                 fullWidth
                 onClick={onSubmit}
-                disabled={!isComplete}
+                disabled={!isComplete || loading}
               >
                 Continuar <span aria-hidden="true">↗</span>
               </Button>

@@ -3,9 +3,12 @@ import { FACTORS } from '../../data/mockData';
 
 export const FactorsSection: React.FC = () => {
   return (
-    <section className="mx-auto max-w-[1160px] px-4 sm:px-6 lg:px-8">
+    <section
+      id="como-se-calcula"
+      className="mx-auto max-w-[1160px] scroll-mt-20 px-4 sm:px-6 lg:px-8"
+    >
       <div className="border-t border-[#E1E5DD] py-12 md:py-14">
-        <p className="eyebrow-label">01 / CÓMO SE CALCULA</p>
+        <p className="eyebrow-label">02 / CÓMO SE CALCULA</p>
         <h2 className="mt-2.5 text-[30px] font-extrabold tracking-[-0.025em] text-[#0C130C] sm:text-[36px]">
           Tres señales, un índice.
         </h2>

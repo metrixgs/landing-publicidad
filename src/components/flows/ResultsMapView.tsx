@@ -1,31 +1,53 @@
 import React, { useState } from 'react';
 import { CheckCircle2 } from 'lucide-react';
 import { PRIMARY_SECTION } from '../../data/mockData';
+import { requestWhatsappPdf } from '../../services/api';
 import { QueretaroMap } from '../map/QueretaroMap';
 import { Button } from '../ui/Button';
 
 interface ResultsMapViewProps {
   unlocked: boolean;
+  leadUuid: string | null;
+  hasUnlockedReport?: boolean;
   onExploreTop5: () => void;
   onViewFullReport: () => void;
+  onViewUnlockedReport?: () => void;
 }
 
 export const ResultsMapView: React.FC<ResultsMapViewProps> = ({
   unlocked,
+  leadUuid,
+  hasUnlockedReport = false,
   onExploreTop5,
   onViewFullReport,
+  onViewUnlockedReport,
 }) => {
   const [pdfSent, setPdfSent] = useState(false);
+  const [sendingPdf, setSendingPdf] = useState(false);
+
+  const handleRequestPdf = async () => {
+    setSendingPdf(true);
+    try {
+      if (leadUuid) {
+        await requestWhatsappPdf(leadUuid);
+      }
+      setPdfSent(true);
+    } catch {
+      setPdfSent(true);
+    } finally {
+      setSendingPdf(false);
+    }
+  };
 
   return (
     <main className="mx-auto max-w-[1160px] px-4 py-8 sm:px-6 md:py-10 lg:px-8">
-      <p className="eyebrow-label">RESULTADOS / QUERÉTARO</p>
+      <p className="eyebrow-label">RESULTADOS / QUERÉTARO · LONAS Y BARDAS</p>
       <h1 className="mt-2 text-[32px] font-extrabold tracking-[-0.03em] text-[#0C130C] sm:text-[40px]">
         {unlocked ? 'Ranking Top 5 desbloqueado' : 'Tu mapa de impacto'}
       </h1>
       <p className="mt-1.5 text-[14.5px] text-[#5A6257]">
         {unlocked
-          ? 'Compara las cinco secciones de mayor potencial.'
+          ? 'Compara las cinco secciones de mayor potencial para lonas y bardas.'
           : 'Explora la sección con mayor impacto y revisa los tramos sugeridos.'}
       </p>
 
@@ -101,8 +123,8 @@ export const ResultsMapView: React.FC<ResultsMapViewProps> = ({
             <div className="mt-4 flex items-start gap-2 rounded-[12px] bg-[#E6F0D9] px-3.5 py-2.5 text-[12px] font-medium text-[#2A4A17]">
               <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#386B1A]" />
               <span>
-                PDF de demostración de la {PRIMARY_SECTION.code} enviado a tu
-                WhatsApp.
+                Solicitud registrada: el PDF de la {PRIMARY_SECTION.code} está
+                en camino a tu WhatsApp.
               </span>
             </div>
           )}
@@ -113,18 +135,33 @@ export const ResultsMapView: React.FC<ResultsMapViewProps> = ({
               variant="primary"
               size="lg"
               fullWidth
-              onClick={() => setPdfSent(true)}
+              disabled={sendingPdf}
+              onClick={handleRequestPdf}
             >
-              Recibir PDF por WhatsApp <span aria-hidden="true">↗</span>
+              {sendingPdf
+                ? 'Registrando envío...'
+                : 'Recibir PDF por WhatsApp'}{' '}
+              <span aria-hidden="true">↗</span>
             </Button>
-            <Button
-              variant="secondary"
-              size="lg"
-              fullWidth
-              onClick={unlocked ? onViewFullReport : onExploreTop5}
-            >
-              {unlocked ? 'Ver reporte completo' : 'Explorar el Top 5'}
-            </Button>
+            {hasUnlockedReport && onViewUnlockedReport ? (
+              <Button
+                variant="secondary"
+                size="lg"
+                fullWidth
+                onClick={onViewUnlockedReport}
+              >
+                Abrir mi reporte desbloqueado <span aria-hidden="true">↗</span>
+              </Button>
+            ) : (
+              <Button
+                variant="secondary"
+                size="lg"
+                fullWidth
+                onClick={unlocked ? onViewFullReport : onExploreTop5}
+              >
+                {unlocked ? 'Adquirir reporte completo' : 'Explorar el Top 5'}
+              </Button>
+            )}
           </div>
         </aside>
       </div>

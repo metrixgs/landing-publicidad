@@ -4,6 +4,7 @@ import { Button } from '../ui/Button';
 
 interface DemoBookingViewProps {
   confirmed: boolean;
+  loading?: boolean;
   includeCompetition: boolean;
   selectedSlot: string | null;
   onSelectSlot: (slot: string) => void;
@@ -13,6 +14,7 @@ interface DemoBookingViewProps {
 
 export const DemoBookingView: React.FC<DemoBookingViewProps> = ({
   confirmed,
+  loading = false,
   includeCompetition,
   selectedSlot,
   onSelectSlot,
@@ -23,16 +25,14 @@ export const DemoBookingView: React.FC<DemoBookingViewProps> = ({
     return (
       <main className="mx-auto max-w-[580px] px-4 py-12 sm:px-6 md:py-16">
         <div className="rounded-[20px] border border-[#D4E3BF] bg-[#E6F0D9] p-7 sm:p-8">
-          <p className="eyebrow-label text-[#38532B]">
-            ✓ SIMULACIÓN COMPLETADA
-          </p>
+          <p className="eyebrow-label text-[#38532B]">✓ SOLICITUD REGISTRADA</p>
           <h1 className="mt-2 text-[34px] font-extrabold tracking-[-0.03em] text-[#0C130C] sm:text-[40px]">
             Demo solicitada
           </h1>
           <p className="mt-2 text-[14px] leading-relaxed text-[#4C5848]">
-            Así se confirmaría tu solicitud en METRIX
-            {selectedSlot ? ` (${selectedSlot})` : ''}. No se envió ninguna
-            invitación real.
+            Tu solicitud de demo con el equipo METRIX
+            {selectedSlot ? ` (${selectedSlot})` : ''} quedó guardada. Nos
+            pondremos en contacto contigo para confirmar la sesión.
           </p>
 
           <div className="mt-6 flex flex-col gap-2.5">
@@ -61,16 +61,16 @@ export const DemoBookingView: React.FC<DemoBookingViewProps> = ({
       </h1>
       <p className="mt-1.5 text-[14.5px] text-[#5A6257]">
         {includeCompetition
-          ? 'Revisa el mapa, el índice y el análisis de competencia directa para tu territorio.'
+          ? 'Revisa el mapa, el índice para lonas y bardas y el análisis de competencia directa para tu territorio.'
           : 'Revisa el mapa, el índice y la cobertura del reporte para tu cargo.'}
       </p>
 
       <div className="mt-6 rounded-[20px] border border-[#E1E5DD] bg-white p-6 sm:p-7">
         <p className="eyebrow-label text-[10px]">
-          HORARIOS DE EJEMPLO · HORA DE QUERÉTARO
+          HORARIOS DISPONIBLES · HORA DE QUERÉTARO
         </p>
         <p className="mt-2 text-[14px] font-bold text-[#0C130C]">
-          Elige una opción para simular tu solicitud.
+          Elige un horario para agendar tu sesión con METRIX.
         </p>
 
         <div className="mt-4 flex flex-col gap-2.5">
@@ -80,16 +80,13 @@ export const DemoBookingView: React.FC<DemoBookingViewProps> = ({
               variant="secondary"
               size="lg"
               fullWidth
+              disabled={loading}
               onClick={() => onSelectSlot(slot)}
             >
-              {slot}
+              {loading ? 'Agendando...' : slot}
             </Button>
           ))}
         </div>
-
-        <p className="mt-4 text-[12px] text-[#6B7368]">
-          No se agenda una llamada real.
-        </p>
       </div>
     </main>
   );
