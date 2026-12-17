@@ -68,7 +68,15 @@ export function createLead(form: RegistrationFormData): Promise<{
   });
 }
 
-export function requestWhatsappPdf(leadUuid: string): Promise<{ message: string }> {
+export const WHATSAPP_PERSONAL_NUMBER = '573022122724';
+
+export function buildWhatsAppUrl(message: string): string {
+  return `https://wa.me/${WHATSAPP_PERSONAL_NUMBER}?text=${encodeURIComponent(message)}`;
+}
+
+export function requestWhatsappPdf(
+  leadUuid: string
+): Promise<{ message: string; whatsapp_url?: string }> {
   return apiRequest(`/leads/${encodeURIComponent(leadUuid)}/whatsapp-pdf`, {
     method: 'POST',
   });

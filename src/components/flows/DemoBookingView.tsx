@@ -1,5 +1,6 @@
 import React from 'react';
 import { DEMO_SLOTS } from '../../data/mockData';
+import { buildWhatsAppUrl } from '../../services/api';
 import { Button } from '../ui/Button';
 
 interface DemoBookingViewProps {
@@ -36,6 +37,16 @@ export const DemoBookingView: React.FC<DemoBookingViewProps> = ({
           </p>
 
           <div className="mt-6 flex flex-col gap-2.5">
+            <a
+              href={buildWhatsAppUrl(
+                `Hola, acabo de solicitar una demo de 30 minutos en METRIX${selectedSlot ? ` (${selectedSlot})` : ''}.`
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex w-full items-center justify-center rounded-full bg-[#0C130C] px-6 py-3.5 text-[14px] font-bold text-[#C7F284] transition-opacity hover:opacity-90"
+            >
+              Confirmar por WhatsApp <span aria-hidden="true" className="ml-1">↗</span>
+            </a>
             <Button
               variant="primary"
               size="lg"

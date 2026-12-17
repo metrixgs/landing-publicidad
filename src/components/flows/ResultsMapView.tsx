@@ -1,13 +1,14 @@
 import React, { useState } from 'react';
 import { CheckCircle2 } from 'lucide-react';
 import { PRIMARY_SECTION } from '../../data/mockData';
-import { requestWhatsappPdf } from '../../services/api';
+import { buildWhatsAppUrl, requestWhatsappPdf } from '../../services/api';
 import { QueretaroMap } from '../map/QueretaroMap';
 import { Button } from '../ui/Button';
 
 interface ResultsMapViewProps {
   unlocked: boolean;
   leadUuid: string | null;
+  customerName?: string;
   hasUnlockedReport?: boolean;
   onExploreTop5: () => void;
   onViewFullReport: () => void;
@@ -17,6 +18,7 @@ interface ResultsMapViewProps {
 export const ResultsMapView: React.FC<ResultsMapViewProps> = ({
   unlocked,
   leadUuid,
+  customerName,
   hasUnlockedReport = false,
   onExploreTop5,
   onViewFullReport,
@@ -27,15 +29,24 @@ export const ResultsMapView: React.FC<ResultsMapViewProps> = ({
 
   const handleRequestPdf = async () => {
     setSendingPdf(true);
+    const fallbackUrl = buildWhatsAppUrl(
+      `Hola${customerName ? `, soy ${customerName}` : ''}. Solicito el PDF de la ${PRIMARY_SECTION.code} (METRIX Publicidad · Lonas y Bardas).`
+    );
+
+    let targetUrl = fallbackUrl;
     try {
       if (leadUuid) {
-        await requestWhatsappPdf(leadUuid);
+        const res = await requestWhatsappPdf(leadUuid);
+        if (res.whatsapp_url) {
+          targetUrl = res.whatsapp_url;
+        }
       }
       setPdfSent(true);
     } catch {
       setPdfSent(true);
     } finally {
       setSendingPdf(false);
+      window.open(targetUrl, '_blank', 'noopener,noreferrer');
     }
   };
 

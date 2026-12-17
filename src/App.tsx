@@ -269,6 +269,7 @@ export function App() {
         <ResultsMapView
           unlocked={false}
           leadUuid={leadUuid}
+          customerName={formData.nombre}
           onExploreTop5={() => navigate('next-steps')}
           onViewFullReport={() => navigate('full-report')}
         />
@@ -278,6 +279,7 @@ export function App() {
         <ResultsMapView
           unlocked={true}
           leadUuid={leadUuid}
+          customerName={formData.nombre}
           hasUnlockedReport={Boolean(unlockedReport)}
           onExploreTop5={() => navigate('next-steps')}
           onViewFullReport={() => navigate('full-report')}
